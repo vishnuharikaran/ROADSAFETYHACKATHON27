@@ -121,7 +121,6 @@ Run on user-supplied night video (`data/raw/WhatsApp Video 2026-12-23 at 1.12.06
 
 ## Setup and Run
 ```bat
-cd /d D:\nhai
 python -m pip install -r requirements.txt
 
 python -m pytest -v
