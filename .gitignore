@@ -1,0 +1,21 @@
+# Byte-compiled / Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# Raw data, videos, model weights, and generated outputs
+data/raw/*
+!data/raw/.gitkeep
+models/*.pt
+runs/
+*.pt
+outputs/*
+!outputs/.gitkeep
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db

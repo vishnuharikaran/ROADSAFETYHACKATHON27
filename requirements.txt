@@ -1,0 +1,13 @@
+# Night Road Visibility Screener — Python dependencies (Python 3.10+)
+# Offline after initial install / optional model weight download.
+
+opencv-python-headless>=4.9.0
+ultralytics>=8.1.0
+pandas>=2.0.0
+numpy>=1.24.0
+scipy>=1.11.0
+folium>=0.16.0
+PyYAML>=6.0.1
+
+# Unit tests
+pytest>=7.4.0

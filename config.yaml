@@ -1,0 +1,59 @@
+# Night Road Visibility Screener configuration
+# All paths are relative to the directory where you invoke `python -m screener`.
+
+project:
+  name: "Night Road Visibility Screener"
+  segment_length_m: 100.0
+
+video:
+  # Sample every Nth frame from the night drive video to reduce compute.
+  sample_every_n_frames: 5
+  # Optional resize width in pixels (null keeps original resolution).
+  resize_width: 960
+  # Camera exposure assumption logged with every run.
+  exposure_assumption: "auto-exposure (uncalibrated consumer dashcam/phone)"
+
+gps:
+  # Offset added to GPS timestamps to align with video time (seconds).
+  # Positive value shifts GPS later; negative value shifts GPS earlier.
+  time_offset_seconds: 0.0
+  # Maximum allowed gap (seconds) between a video frame and nearest GPS fix.
+  max_sync_gap_seconds: 2.0
+  # If true, linearly interpolate lat/lon between surrounding GPS fixes.
+  interpolate: true
+
+detection:
+  # "yolo" uses a CeyMo-fine-tuned Ultralytics model; "fallback" uses OpenCV thresholding.
+  mode: "fallback"
+  yolo_weights: "models/ceymo_yolo.pt"
+  yolo_conf_threshold: 0.25
+  # Lower fraction of the image treated as the road region of interest (y_start, y_end).
+  # Tuned for the current portrait (720x1280) dashcam clip where the road sits in [0.36, 0.56].
+  roi_y_range: [0.36, 0.56]
+  # Documented fallback thresholding parameters (used when mode is "fallback").
+  white_min_l: 185
+  yellow_sat_min: 90
+  # Heuristic bright-blob detection settings for studs/reflectors near road edges.
+  stud_edge_band_frac: 0.30
+  stud_brightness_threshold: 220
+  stud_min_area_px: 6
+  stud_max_area_px: 120
+
+scoring:
+  # Weights for combining local contrast and vertical/line continuity into [0, 1].
+  contrast_weight: 0.6
+  continuity_weight: 0.4
+  # Segment is flagged if median visibility falls below this relative threshold.
+  flag_threshold: 0.35
+
+repeat_pass:
+  # Number of worst segments compared across repeat drives.
+  top_k_worst: 10
+  # Distance tolerance (meters) when matching segments across drives.
+  match_tolerance_m: 50.0
+
+outputs:
+  output_dir: "outputs"
+  ranked_csv: "ranked_segments.csv"
+  map_html: "priority_map.html"
+  flagged_dir: "flagged_samples"
