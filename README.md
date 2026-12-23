@@ -6,8 +6,7 @@ An offline Python screening tool that takes a **night drive video** plus a **GPS
 
 > **Important scope boundary:** This is a **relative screening tool**, not a calibrated photometric instrument. It does **not** output retroreflectivity values (`mcd/lx/m²`), IRC compliance verdicts, or repair cost estimates.
 
-- **Demo video:** `[link placeholder — add recorded demo video URL]`
-- **Pitch deck:** `[link placeholder — add pitch deck URL]`
+
 
 ---
 
